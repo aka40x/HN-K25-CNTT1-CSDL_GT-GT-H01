@@ -6,10 +6,29 @@ from hang_doi import LinkedQueue
 
 
 def test_roi_khach_tiem_cuoi_hang():
-    # HOAN_THIEN
-    assert False, "Chưa viết test"
+    q = LinkedQueue()
+    for ma in ["VX-111", "VX-222", "VX-333"]:
+        q.enqueue(ma)
+
+    assert q.roi_hang("VX-333") is True
+    assert q.to_list() == ["VX-111", "VX-222"]
+    assert q.size() == 2
+    assert q.tail.value == "VX-222"     # tail phải lùi về node đứng trước
+    assert q.tail.next is None
+
+    q.enqueue("VX-444")                 # thêm sau khi bỏ node cuối: không được mất khách tiêm mới
+    assert q.to_list() == ["VX-111", "VX-222", "VX-444"]
+    assert q.size() == 3
 
 
 def test_roi_khach_tiem_dau_hang():
-    # HOAN_THIEN
-    assert False, "Chưa viết test"
+    q = LinkedQueue()
+    for ma in ["VX-111", "VX-222", "VX-333"]:
+        q.enqueue(ma)
+
+    assert q.roi_hang("VX-111") is True
+    assert q.to_list() == ["VX-222", "VX-333"]
+    assert q.size() == 2
+    assert q.head.value == "VX-222"     # head phải đi tới node kế tiếp
+    assert q.peek() == "VX-222"
+    assert q.tail.value == "VX-333"     # tail không đổi
