@@ -19,9 +19,9 @@
 
 > Chấm trực tiếp trên file vaxpoint/hang_doi.py. Đánh dấu `[x]` vào các mục đã làm để tự kiểm tra.
 
-- [ x ] enqueue
-- [ x ] dequeue (gồm trường hợp hàng rỗng và lấy phần tử cuối cùng)
-- [ x ] size
+- [x] enqueue
+- [x] dequeue (gồm trường hợp hàng rỗng và lấy phần tử cuối cùng)
+- [x] size
 
 ## 4.3. Lịch tiêm có nút Hoàn tác
 

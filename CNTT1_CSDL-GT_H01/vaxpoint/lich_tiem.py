@@ -38,24 +38,38 @@ class LichTiem:
         Dòng HOAN_THIEN bên dưới thuộc Mục 4.4: xoá hết các thao tác đang chờ làm lại."""
         self.ds_tiem.append(ma_tiem)
         self._lich_su.push(("dat", ma_tiem))
-        # HOAN_THIEN (Mục 4.4)
+        self._lam_lai.clear()
 
     def huy_tiem(self, ma_tiem):
         """Huỷ lần xuất hiện đầu tiên của ma_tiem, ghi ("huy", ma_tiem, vi_tri), trả True.
         Không có thì trả False, không ghi gì.
         Mục 4.4: huỷ thành công thì xoá hết các thao tác đang chờ làm lại."""
-        # HOAN_THIEN
-        pass
+        vi_tri = self.ds_lich.index(ma_tiem)
+        del self.ds_lich[vi_tri]
+        self._lich_su.push(("huy", ma_tiem, vi_tri))
+        self._lam_lai.clear()
+        return True
 
     def hoan_tac(self):
         """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã tiêm chủng.
         Không có thao tác nào thì trả None.
         Mục 4.4: đẩy bộ thao tác vừa bỏ vào _lam_lai."""
-        # HOAN_THIEN
-        pass
+        thao_tac = self._lich_su.pop()
+        if thao_tac[0] == "dat":
+            self.ds_lich.remove(thao_tac[1])
+        else:
+            self.ds_lich.insert(thao_tac[2], thao_tac[1])
+        self._lam_lai.push(thao_tac)
+        return thao_tac[1]
 
     def lam_lai(self):
         """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_tiem (không gọi dat_tiem, huy_tiem),
         đẩy chính bộ đó vào _lich_su một lần, trả về mã tiêm chủng. _lam_lai rỗng thì trả None."""
-        # HOAN_THIEN
-        pass
+        thao_tac = self._lam_lai.pop()
+        if thao_tac[0] == "dat":
+            self.ds_lich.append(thao_tac[1])
+        else:
+            self.ds_lich.remove(thao_tac[1])
+        self._lich_su.push(thao_tac)
+        return thao_tac[1]
+        
