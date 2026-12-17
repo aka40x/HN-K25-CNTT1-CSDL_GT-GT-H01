@@ -38,38 +38,48 @@ class LichTiem:
         Dòng HOAN_THIEN bên dưới thuộc Mục 4.4: xoá hết các thao tác đang chờ làm lại."""
         self.ds_tiem.append(ma_tiem)
         self._lich_su.push(("dat", ma_tiem))
-        self._lam_lai.clear()
+        self._xoa_lam_lai()
+
+    def _xoa_lam_lai(self):
+        """Xoá hết các thao tác đang chờ làm lại."""
+        while not self._lam_lai.is_empty():
+            self._lam_lai.pop()
 
     def huy_tiem(self, ma_tiem):
         """Huỷ lần xuất hiện đầu tiên của ma_tiem, ghi ("huy", ma_tiem, vi_tri), trả True.
         Không có thì trả False, không ghi gì.
         Mục 4.4: huỷ thành công thì xoá hết các thao tác đang chờ làm lại."""
-        vi_tri = self.ds_lich.index(ma_tiem)
-        del self.ds_lich[vi_tri]
+        if ma_tiem not in self.ds_tiem:
+            return False
+        vi_tri = self.ds_tiem.index(ma_tiem)    
+        self.ds_tiem.pop(vi_tri)
         self._lich_su.push(("huy", ma_tiem, vi_tri))
-        self._lam_lai.clear()
+        self._xoa_lam_lai()
         return True
 
     def hoan_tac(self):
         """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã tiêm chủng.
         Không có thao tác nào thì trả None.
         Mục 4.4: đẩy bộ thao tác vừa bỏ vào _lam_lai."""
+        if self._lich_su.is_empty():
+            return None
         thao_tac = self._lich_su.pop()
         if thao_tac[0] == "dat":
-            self.ds_lich.remove(thao_tac[1])
+            self.ds_tiem.pop()                             
         else:
-            self.ds_lich.insert(thao_tac[2], thao_tac[1])
+            self.ds_tiem.insert(thao_tac[2], thao_tac[1])  
         self._lam_lai.push(thao_tac)
         return thao_tac[1]
 
     def lam_lai(self):
         """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_tiem (không gọi dat_tiem, huy_tiem),
         đẩy chính bộ đó vào _lich_su một lần, trả về mã tiêm chủng. _lam_lai rỗng thì trả None."""
+        if self._lam_lai.is_empty():
+            return None
         thao_tac = self._lam_lai.pop()
         if thao_tac[0] == "dat":
-            self.ds_lich.append(thao_tac[1])
+            self.ds_tiem.append(thao_tac[1])
         else:
-            self.ds_lich.remove(thao_tac[1])
+            self.ds_tiem.pop(thao_tac[2])
         self._lich_su.push(thao_tac)
         return thao_tac[1]
-        
