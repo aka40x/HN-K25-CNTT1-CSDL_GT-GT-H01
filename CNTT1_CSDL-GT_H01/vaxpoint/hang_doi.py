@@ -38,35 +38,45 @@ class LinkedQueue:
 
     def enqueue(self, value):
         """Thêm value vào cuối hàng trong O(1)."""
-        node = Node(value)
-        if self.tail is None:      
-            self.head = node
+        node_moi = Node(value)
+        if self.tail is None:       
+            self.head = node_moi
         else:
-            self.tail.next = node  
-        self.tail = node
+            self.tail.next = node_moi
+        self.tail = node_moi
         self._size += 1
-        
 
     def dequeue(self):
         """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")
         (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
         if self.head is None:
             raise IndexError("hàng đợi rỗng")
-        node = self.head
-        self.head = node.next
-        if self.head is None:      
+        value = self.head.value
+        self.head = self.head.next
+        if self.head is None:       
             self.tail = None
         self._size -= 1
-        return node.value
-        
+        return value
 
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
-        size = self._size
-        
+        return self._size
 
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Khách tiêm có mã tiêm chủng value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        
+        truoc = None
+        current = self.head
+        while current is not None:
+            if current.value == value:
+                if truoc is None:               # node cần bỏ là node đầu
+                    self.head = current.next
+                else:                           # node ở giữa hoặc ở cuối
+                    truoc.next = current.next
+                if current is self.tail:        # node cần bỏ là node cuối: lùi tail về node đứng trước
+                    self.tail = truoc           # (truoc là None nếu hàng chỉ có 1 phần tử)
+                self._size -= 1
+                return True
+            truoc = current
+            current = current.next
+        return False
