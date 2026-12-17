@@ -1,8 +1,8 @@
 # BÀI LÀM PHA 1 – HACKATHON 01
 
 - **Mã đề:** 09
-- **Họ tên:** Trịnh Huy Hoàng
-- **Lớp:** KS25-CNTT1
+- **Họ tên:** Trịnh Huy Hoàng  
+- **Lớp:** K25-CNTT1
 - **Link repository:** https://github.com/aka40x/HN-K25-CNTT1-CSDL_GT-GT-H01
 - **Hệ điều hành (Windows/macOS):** Windows
 - **Phiên bản Python (gõ `python --version`):** 3.14.5
@@ -11,9 +11,9 @@
 
 | Hàm | Độ phức tạp thời gian (xấu nhất) | Lý do (một câu) |
 |---|---|---|
-| tim_khach_tiem | | |
-| loc_trung | | |
-| goi_het | | |
+| tim_khach_tiem | O(n) | Duyệt tuần tự từ đầu, xấu nhất kiểm tra cả n khách tiêm. |
+| loc_trung | O(n²) | Mỗi khách tiêm gọi `not in ket_qua` là quét một list dài tới n, lặp n lần. |
+| goi_het | O(n²) | Mỗi lần `pop(0)` phải dồn cả list lên một ô (O(n)) và gọi n lần. |
 
 ## 4.2. Hàng khách tiêm chờ tiêm
 
@@ -27,16 +27,16 @@
 
 > Chấm trực tiếp trên file vaxpoint/lich_tiem.py.
 
-- [ ] huy_tiem
-- [ ] hoan_tac
+- [x] huy_tiem
+- [x] hoan_tac
 
 ## 4.4. Nút Làm lại
 
 > Chấm trực tiếp trên file vaxpoint/lich_tiem.py.
 
-- [ ] hoan_tac đẩy thao tác vào _lam_lai
-- [ ] lam_lai
-- [ ] dat_tiem, huy_tiem xoá hết các thao tác chờ làm lại
+- [x] hoan_tac đẩy thao tác vào _lam_lai
+- [x] lam_lai
+- [x] dat_tiem, huy_tiem xoá hết các thao tác chờ làm lại
 
 ## 4.5. Đệ quy
 
@@ -45,17 +45,17 @@
 ### b) Mã làm hàm la_doi_xung lỗi
 
 ```text
-(Ghi mã đã thử vào đây – xoá dòng này)
+la_doi_xung("VXXV")
 
 ```
 
 ### b) Tên lỗi Python báo
 
 ```text
-(Dán dòng lỗi cuối cùng vào đây – xoá dòng này)
+IndexError: string index out of range
 
 ```
 
 ### b) Nguyên nhân
 
-(Viết 1-2 câu – xoá dòng này)
+Mã độ dài chẵn bị cắt hai đầu dần dần đến chuỗi rỗng "" mà không bao giờ có độ dài đúng 1, nên điều kiện dừng `len(ma) == 1` không chạy và `ma[0]` bị gọi trên chuỗi rỗng. Sửa thành `len(ma) <= 1`.
